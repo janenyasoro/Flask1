@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>📚 Latest Posts</h1>
+
+{% if user %}
+<div class="mb-3">
+    <a href="/create_post" class="btn btn-primary">+ New Post</a>
+    <a href="/my_posts" class="btn btn-outline-primary">My Posts</a>
+    <a href="/bulk_create" class="btn btn-success">+ Bulk Create</a>
+</div>
+{% endif %}
+
+{% for post in posts %}
+<div class="card mb-2">
+    <div class="card-body">
+        <h5>{{ post.title }}</h5>
+        <small>By {{ post.author.name }}</small>
+        <p>{{ post.content[:200] }}...</p>
+        {% if user and user.id == post.user_id %}
+        <a href="/edit_post/{{ post.id }}" class="btn btn-sm btn-warning">Edit</a>
+        <a href="/delete_post/{{ post.id }}" class="btn btn-sm btn-danger"
+            onclick="return confirm('Delete?')">Delete</a>
+        {% endif %}
+    </div>
+</div>
+{% else %}
+<p>No posts yet.</p>
+{% endfor %}
+{% endblock %}

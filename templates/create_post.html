@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h3>✏️ Create Post</h3>
+                <form method="POST">
+                    <input type="text" name="title" class="form-control mb-2" placeholder="Title" required>
+                    <textarea name="content" class="form-control mb-2" rows="5" placeholder="Content"
+                        required></textarea>
+                    <div class="mb-2">
+                        <input type="checkbox" name="published" checked> Publish
+                    </div>
+                    <button class="btn btn-primary w-100">Create</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

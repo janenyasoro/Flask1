@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h3>📋 Bulk Create Posts</h3>
+                <p class="text-muted">Enter one title per line</p>
+                <form method="POST">
+                    <textarea name="titles" class="form-control mb-2" rows="6"
+                        placeholder="Post 1&#10;Post 2&#10;Post 3" required></textarea>
+                    <button class="btn btn-success w-100">Create All</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

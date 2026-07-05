@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <h2>{{ user.name }}</h2>
+        <p>@{{ user.username }}</p>
+        <hr>
+        <h5>📝 Posts ({{ user.posts|length }})</h5>
+        {% for post in user.posts %}
+        {% if post.published %}
+        <div class="card mb-1">
+            <div class="card-body">
+                {{ post.title }}
+                <small class="text-muted">({{ post.created_at.strftime('%Y-%m-%d') }})</small>
+            </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
