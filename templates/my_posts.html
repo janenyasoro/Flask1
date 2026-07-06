@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>My Posts</h1>
+
+{% if user %}
+<div class="mb-3">
+    <a href="/create_post" class="btn btn-primary">+ New Post</a>
+    <a href="/bulk_create" class="btn btn-success">+ Bulk Create</a>
+</div>
+{% endif %}
+
+{% if posts %}
+{% for post in posts %}
+<div class="card mb-2">
+    <div class="card-body">
+        <h5>{{ post.title }}</h5>
+        <small>{{ post.created_at.strftime('%Y-%m-%d') }}</small>
+        {% if post.published %}
+        <span class="badge bg-success">Published</span>
+        {% else %}
+        <span class="badge bg-warning">Draft</span>
+        {% endif %}
+        <p>{{ post.content[:150] }}...</p>
+        <a href="/edit_post/{{ post.id }}" class="btn btn-sm btn-warning">Edit</a>
+        <a href="/delete_post/{{ post.id }}" class="btn btn-sm btn-danger">Delete</a>
+    </div>
+</div>
+{% endfor %}
+{% else %}
+<p>No posts yet. <a href="/create_post">Create your first post!</a></p>
+{% endif %}
+{% endblock %}

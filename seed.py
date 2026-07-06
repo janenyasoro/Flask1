@@ -1,33 +1,47 @@
-from app import app, db, User, Post
+from app import app
+from models import db, User, Post
 
-with app.app_context():
-    # Clear database
-    db.drop_all()
-    db.create_all()
-    
-    # ✅ CREATE users with db.session.add() + commit()
-    users = [
-        User(username='admin', password='pass', name='Admin'),
-        User(username='jane', password='pass', name='Jane'),
-        User(username='bob', password='pass', name='Bob')
-    ]
-    db.session.add_all(users)  # ✅ ADD all
-    db.session.commit()        # ✅ SAVE
-    
-    # ✅ CREATE posts
-    posts = [
-        Post(title='First Post', content='Hello World!', user_id=users[0].id),
-        Post(title='Second Post', content='Flask is great!', user_id=users[1].id),
-        Post(title='Draft', content='Not published yet', published=False, user_id=users[0].id)
-    ]
-    db.session.add_all(posts)  # ✅ ADD all
-    db.session.commit()        # ✅ SAVE
-    
-    # ✅ UPDATE without db.session.add()
-    first_post = Post.query.first()
-    first_post.content = 'Updated content!'  # Modify directly
-    db.session.commit()  # ✅ Just commit - no add() needed!
-    
-    print('✅ Database seeded!')
-    print(f'Users: {len(users)}, Posts: {len(posts)}')
-    print('\n🔑 Login: admin/pass, jane/pass, bob/pass')
+def seed_database():
+    """Seed the database with sample data"""
+    with app.app_context():
+        # Clear database
+        print("🗑️ Dropping existing tables...")
+        db.drop_all()
+        
+        print("📋 Creating tables...")
+        db.create_all()
+        
+        # ✅ Create users
+        print("👤 Creating users...")
+        users = [
+            User(username='admin', password='pass', name='Admin User', role='admin'),
+            User(username='jane', password='pass', name='Jane Smith'),
+            User(username='bob', password='pass', name='Bob Johnson')
+        ]
+        db.session.add_all(users)
+        db.session.commit()
+        print(f"✅ Created {len(users)} users")
+        
+        # ✅ Create posts
+        print("📝 Creating posts...")
+        posts = [
+            Post(title='First Post', content='Hello World! This is my first post.', user_id=1),
+            Post(title='Flask is Great', content='Learning Flask is fun and easy!', user_id=2),
+            Post(title='My Draft', content='This is not published yet.', published=False, user_id=1),
+            Post(title='Python Tips', content='Python is awesome for web development.', user_id=3)
+        ]
+        db.session.add_all(posts)
+        db.session.commit()
+        print(f"✅ Created {len(posts)} posts")
+        
+        print("\n" + "="*50)
+        print("🎉 DATABASE SEEDED SUCCESSFULLY!")
+        print("="*50)
+        print("🔑 Login Credentials:")
+        print("   admin / pass  (Admin)")
+        print("   jane / pass   (User)")
+        print("   bob / pass    (User)")
+        print("="*50)
+
+if __name__ == '__main__':
+    seed_database()
